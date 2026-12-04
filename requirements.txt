@@ -1,2 +1,3 @@
- google-generativeai
- streamlit 
+streamlit
+google-genai
+groq
