@@ -2,7 +2,7 @@ import streamlit as st
 import google.generativeai as genai
 
 # Sayfa tasarımı
-st.set_page_config(page_title="ELFEYY", page_icon="🪷")
+st.set_page_config(page_title="ELFEYY", page_icon="🌺")
 st.markdown("""
     <style>
     /* ==========================================
