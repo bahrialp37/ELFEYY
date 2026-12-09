@@ -43,24 +43,82 @@ st.markdown("""
     }
 
     /* ==========================================
-       2. BUZLU CAM BAŞLIK PANELİ (ELFEYY)
+       2. ÖZEL LOTUS BAŞLIK KARTI (ELFEYY BANNER)
        ========================================== */
-    h1 {
-        font-family: 'Cormorant Garamond', serif !important;
-        background: rgba(255, 255, 255, 0.12) !important;
-        backdrop-filter: blur(18px) !important;
-        -webkit-backdrop-filter: blur(18px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.28) !important;
-        border-left: 6px solid #f472b6 !important;
-        border-radius: 18px !important;
-        padding: 16px 24px !important;
-        color: #fdf2f8 !important;
-        font-size: 2.1rem !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.6px !important;
-        text-shadow: 0 2px 14px rgba(236, 72, 153, 0.45) !important;
-        box-shadow: 0 10px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
-        margin-bottom: 22px !important;
+    @keyframes floatLotus {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    .elfeyy-hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(244, 114, 182, 0.12) 50%, rgba(13, 148, 136, 0.16) 100%);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(251, 207, 232, 0.35);
+        border-left: 6px solid #f472b6;
+        border-radius: 22px;
+        padding: 18px 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .elfeyy-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .elfeyy-emblem {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.9rem;
+        background: radial-gradient(circle, rgba(251, 207, 232, 0.35) 0%, rgba(236, 72, 153, 0.18) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 0 20px rgba(244, 114, 182, 0.45);
+        animation: floatLotus 3s infinite ease-in-out;
+        flex-shrink: 0;
+    }
+
+    .elfeyy-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.35rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        line-height: 1.05;
+        background: linear-gradient(90deg, #ffffff 0%, #fbcfe8 55%, #5eead4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 2px 10px rgba(244, 114, 182, 0.35));
+    }
+
+    .elfeyy-subtitle {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #ccfbf1;
+        letter-spacing: 0.4px;
+        margin-top: 4px;
+    }
+
+    .elfeyy-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #fdf2f8;
+        background: rgba(236, 72, 153, 0.28);
+        border: 1px solid rgba(251, 207, 232, 0.45);
+        padding: 6px 12px;
+        border-radius: 999px;
+        white-space: nowrap;
+        box-shadow: 0 0 14px rgba(236, 72, 153, 0.25);
     }
 
     h2, h3 {
@@ -235,7 +293,18 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.title("🪷🌺 ELFEYY: Arduino & Robotik Atölyesi")
+st.markdown("""
+    <div class="elfeyy-hero">
+        <div class="elfeyy-left">
+            <div class="elfeyy-emblem">🪷</div>
+            <div>
+                <div class="elfeyy-title">ELFEYY</div>
+                <div class="elfeyy-subtitle">Arduino &amp; Robotik Kodlama Atölyesi</div>
+            </div>
+        </div>
+        <div class="elfeyy-badge">✨ LOTUS AI</div>
+    </div>
+""", unsafe_allow_html=True)
 
 # Esnek Secret Okuyucu (Büyük/küçük harf duyarsız)
 def get_secret_ci(*possible_names):
