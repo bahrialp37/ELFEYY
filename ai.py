@@ -1,16 +1,3 @@
-Paylaştığınız **ELFEYY (`🌺 ELFEYY`)** kodundaki ajan kimliği, hitapları (*"Genç Mucit", "Geleceğin Mühendisi", "Kaptan", "Kod Ustası", "Efendim"*) ve pedagojik kuralları korunarak (sistem komutundaki `EYY".` yazım hatası da temizlenerek); **nilüfer/lotus göleti su yüzeyi, katmanlı lotus yaprakları ve çiçek silüeti, buzlu cam (`backdrop-filter: blur`) mesaj kartları, sıfır gecikmeli lotus çiçeği büyüme/açma (`🪷`) animasyonu** ve **hızlı çapraz model (`gemini-3.5-flash-lite` → `gemini-2.5-flash-lite` → `Groq`)** altyapısına uyarlanmış tam kod aşağıdadır.
-
-### Tasarım ve Altyapı Yenilikleri
-
-* **Lotus Çiçeği & Su Yüzeyi Arka Planı:** Harici kırılabilen görsel linki yerine doğrudan gömülü SVG vektörü ile **su dalgaları, zümrüt yeşili nilüfer yaprakları ve açan pembe lotus çiçeği** sahnesi oluşturuldu; okul veya mobil ağlarda gecikmesiz açılır.
-* **Buzlu Cam (Glassmorphism) Kartlar:** Başlık paneli, kullanıcı balonları ve ELFEYY yanıt kartları yarı saydam bulanık cam (`backdrop-filter: blur(16px)`) ve lotus pembesi-zümrüt vurgularla tasarlandı.
-* **Sıfır Gecikmeli Çiçek Büyüme Animasyonu:** Modelden ilk kelime gelene kadar (`st.empty()`) tomurcuktan tam açan lotus çiçeğine dönüşen (`scale(0.65)` → `scale(1.22)`) CSS animasyonu çalışır; ilk kelime ulaştığı anda sıfır gecikmeyle kaybolup yanıt ekrana akar.
-
----
-
-### Güncel Tam Kod (`ai.py` / `app.py`)
-
-```python
 import time
 import streamlit as st
 from google import genai
@@ -451,5 +438,3 @@ if prompt := st.chat_input("ELFEYY'e bir görev ver veya soru sor..."):
         "content": full_response,
         "meta": meta_bilgi,
     })
-
-```
